@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: ai
+    description: AI-powered features for folk artists
 paths:
   /healthz:
     get:
@@ -24,6 +26,60 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /ai/chat:
+    post:
+      operationId: aiChat
+      tags: [ai]
+      summary: Chat with AI folk art assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatRequest"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiChatResponse"
+  /ai/generate-bio:
+    post:
+      operationId: aiGenerateBio
+      tags: [ai]
+      summary: Generate artist bio using AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateBioRequest"
+      responses:
+        "200":
+          description: Generated bio
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenerateBioResponse"
+  /ai/describe-artwork:
+    post:
+      operationId: aiDescribeArtwork
+      tags: [ai]
+      summary: Generate artwork description using AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DescribeArtworkRequest"
+      responses:
+        "200":
+          description: Generated description
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DescribeArtworkResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +89,78 @@ components:
           type: string
       required:
         - status
-
+    AiChatRequest:
+      type: object
+      properties:
+        message:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+      required:
+        - message
+    AiChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+      required:
+        - reply
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+      required:
+        - role
+        - content
+    GenerateBioRequest:
+      type: object
+      properties:
+        artistName:
+          type: string
+        artForms:
+          type: array
+          items:
+            type: string
+        yearsExperience:
+          type: number
+        hometown:
+          type: string
+        specialties:
+          type: string
+      required:
+        - artistName
+        - artForms
+    GenerateBioResponse:
+      type: object
+      properties:
+        bio:
+          type: string
+      required:
+        - bio
+    DescribeArtworkRequest:
+      type: object
+      properties:
+        artworkTitle:
+          type: string
+        artForm:
+          type: string
+        medium:
+          type: string
+        artistName:
+          type: string
+      required:
+        - artworkTitle
+        - artForm
+    DescribeArtworkResponse:
+      type: object
+      properties:
+        description:
+          type: string
+      required:
+        - description

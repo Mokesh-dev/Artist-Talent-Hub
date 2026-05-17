@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "x6KqOPJHzhcxUqEnYCeQL"
+uri = "file://artifacts/kalavidara-balaga/assets/images/icon.png"
+type = "image"
+title = "kalavidara_app_icon"
+
+[[generated]]
+id = "A6FxQgqQu8F82brYH0mTT"
+uri = "file://artifacts/kalavidara-balaga/assets/images/artist_hero.png"
+type = "image"
+title = "folk_artist_hero"
+
+[[generated]]
+id = "e7dP8yjJMVOA43cA2Q6oj"
+uri = "file://artifacts/kalavidara-balaga/assets/images/showcase_banner.png"
+type = "image"
+title = "folk_art_showcase_banner"
